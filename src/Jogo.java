@@ -39,6 +39,7 @@ public class Jogo{
         p2.setSetorAtual(setorCentral);
     }
 
+    // loop do jogo
     public void jogar() {
         while (!fim) {
             turno++;
@@ -52,7 +53,7 @@ public class Jogo{
                 turnoInimigos();
             }  
 
-            // após o fim checa quantos personagens estão vivos
+            // após o fim do ciclo checa quantos personagens estão vivos
             int vivos = 0;
             for (Player p : players) {
                 if (p.isVivo()) {
@@ -85,7 +86,7 @@ public class Jogo{
             this.renderizador.renderizarTela(tabuleiro, players.get(0), (PlayerSuporte) players.get(1));
         }
 
-        for (int i = 1; i <= 2; i++) { //executa as duas ações
+        for (int i = 1; i <= 2; i++) { //executa as duas ações dos players
             executarAcao(p);
         }
         System.out.println("------------------------------------------------------------------");
@@ -116,12 +117,11 @@ public class Jogo{
                 }
                 break;
         }
-        p.getSetorAtual().removerMortos(); //retira os inimigos que morreram do setor
+        p.getSetorAtual().removerMortos(); 
     }
 
 
     private void mover(Player p) {
-
         Setor atual = p.getSetorAtual();
         System.out.println("Escolha uma opção para se mover:");
         System.out.println("0 - Ficar | 1 - Norte | 2 - Sul | 3 - Leste | 4 - Oeste");
@@ -139,15 +139,15 @@ public class Jogo{
             System.out.println("Ali é uma parede");
             return;
         }
-        //sera que tem problema estar invertido?
+
         if (opcao == 1) {
-            x--;   // vai pro norte
+            x--;   
         } else if (opcao == 2) {
-            x++;   // vai pro sul         
+            x++;          
         } else if (opcao == 3) {
-            y++;   //vai pra direita         
+            y++;            
         } else {
-            y--;   //vai pra esquerda         
+            y--;           
         }
         
         // movimenta em si o player
@@ -215,7 +215,6 @@ public class Jogo{
         System.out.println("2 - Recuperar a defesa do outro Player");
         int opcao = lerOpcao(1,2);
         
-        //essa parte ficou meio confusa se o jeito de usar as funcoes ta certo
         if (opcao == 1) {
             suporte.suportar();
             System.out.println("P2 se curou: nova defesa é " + suporte.getDef());
@@ -230,7 +229,6 @@ public class Jogo{
         }
     }
     
-    // inimigos atacam
     private void turnoInimigos() {
         System.out.println("TURNO DOS INIMIGOS:");
         for (Player p : players) {
